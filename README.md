@@ -1,8 +1,8 @@
 <div align="center">
   
-  # 🧠 8-Bit Harvard Processor Design
+  # ⚙️ Advanced 8-Bit Digital Logic & Processor Design
   
-  **A custom-designed 8-bit processor utilizing isolated instruction and data memory paths.**
+  **RTL Design, Simulation, Synthesis, and Physical Design of pipelined and non-pipelined 8-bit arithmetic units.**
   
   <p align="center">
     <img src="https://img.shields.io/badge/Language-Verilog_HDL-0540F2?style=for-the-badge&logo=verilog&logoColor=white" alt="Verilog" />
@@ -15,50 +15,49 @@
 
 ## 🚀 Project Overview
 
-This repository contains the RTL design, simulation, and physical synthesis of an **8-bit processor based on the Harvard architecture**. 
+This repository contains a comprehensive suite of 8-bit digital arithmetic and logic units, culminating in the foundational components for an advanced processor architecture. 
 
-Unlike standard Von Neumann architectures, this design physically separates the data and instruction memory paths. This allows the processor to fetch instructions and read/write data simultaneously, significantly optimizing execution speed and overall digital logic efficiency.
+A primary focus of this project is the comparative analysis of **Pipelined vs. Non-Pipelined** architectures. Every major component has been developed in both variants to evaluate trade-offs in maximum clock frequency, throughput, area, and power consumption.
 
-## 🛠️ Tech Stack & Tools
+## 🛠️ Tech Stack & Workflow
 
-* **Hardware Description Language:** Verilog HDL
-* **Functional Simulation:** Xilinx Vivado
-* **RTL Synthesis & PD:** Cadence Genus (Timing, Power, and Area reports)
-* **Version Control:** Git / GitHub
-
-## 🗜️ Architecture Highlights
-
-* **True Harvard Architecture:** Isolated instruction and data memory buses.
-* **Word Size:** 8-bit data path and arithmetic logic unit (ALU).
-* **Control Unit:** Finite State Machine (FSM) driven execution.
-
-## 📸 Chip Layout & Visuals
-
-Here is the physical layout and structural overview of the processor design:
-
-<div align="center">
-  
-  ![Processor Layout](images/layout.png)
-  
-  *(Note: Physical synthesis generated via Cadence tools)*
-</div>
+For every module in this repository, the following full-custom ASIC/FPGA design flow was executed:
+1. **RTL Design:** Verilog HDL
+2. **Functional Simulation:** Xilinx Vivado & Cadence Simulation
+3. **Logic Synthesis:** Cadence Genus (Extracting Area, Power, and Timing reports)
+4. **Physical Design (PD):** Floorplanning, placement, and routing for the final layouts.
 
 ## 📂 Repository Structure
 
-| Directory | Description |
+| Component Directory | Description |
 | :--- | :--- |
-| 📁 `src/` | Contains all Verilog source files (`.v`). |
-| 📁 `sim/` | Contains testbenches for behavioral simulation. |
-| 📁 `reports/` | Synthesis reports (Timing, Power, Area). |
-| 📁 `images/` | Visual assets and layout captures. |
+| 📁 `8_bit_non_restoring_divider/` | 8-bit Divider utilizing the non-restoring algorithm. |
+| 📁 `8_bit_recursive_doubling_based_CLA/` | Carry Look-Ahead Adder optimized with recursive doubling. |
+| 📁 `8_bit_shifter/` | Logical and Arithmetic shift units. |
+| 📁 `8x8_bit_wallace_tree_multiplier/` | High-speed 8x8 multiplier using Wallace Tree reduction. |
+| 📁 `elementary_units/` | Basic logic gates and foundational sub-modules. |
+| 📁 `PD/` | Physical Design implementations and layout databases. |
 
-## 🔮 Future Scope
+*(Note: Inside each component folder, you will find isolated environments for **With Pipeline** and **Without Pipeline** implementations, alongside their respective Vivado/Cadence simulation and synthesis data).*
 
-- [ ] Implementation of a multi-stage instruction pipeline.
-- [ ] Integration of hardware accelerators for approximate computing tasks.
-- [ ] Transitioning to a 16-bit or 32-bit expanded ISA.
+## 📸 Processor Physical Layout
+
+Below is the generated physical layout (PD) for the design, highlighting the final placement and routing:
+
+<div align="center">
+  
+  ![Processor Layout](layout.png)
+  
+  *(Generated via Cadence Physical Design Tools)*
+</div>
+
+## 🔬 Key Architectural Features
+
+* **Pipelining:** Deep pipeline registers inserted into the Wallace Tree and Divider modules to drastically reduce the critical path delay.
+* **Wallace Tree Reduction:** Optimized partial product reduction to accelerate multiplication compared to standard array multipliers.
+* **Recursive Doubling CLA:** Logarithmic depth carry-computation for high-speed addition.
 
 ---
 <div align="center">
-  <i>Designed and Synthesized for Advanced Digital Logic Exploration.</i>
+  <i>Designed, simulated, and synthesized for advanced hardware architecture exploration.</i>
 </div>
